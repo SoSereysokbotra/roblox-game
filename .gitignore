@@ -1,0 +1,12 @@
+# Generated Rojo artifacts (D-20 analyzer input)
+sourcemap.json
+
+# Local Studio places; the workspace is the source of truth (D-27)
+*.rbxl
+*.rbxlx
+*.rbxl.lock
+*.rbxlx.lock
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
