@@ -106,7 +106,30 @@ Rojo, a toolchain manager, and the Studio plugin were **not installed** when thi
 
 ### 8.4 Version control
 
-This workspace is a git repository (**D-28, APPROVED and initialized 2026-12-08**) so every agent's change is reviewable and reversible. Committing is an owner-approved action; publishing, pushing to a remote, and rewriting history are not part of an implementation task.
+This workspace is a git repository (**D-28, APPROVED and initialized 2026-12-08**) so every agent's change is reviewable and reversible. The owner's rule, recorded 2026-12-08: **one logical change per commit, and work happens on a branch**, because a small commit is what makes a rollback cheap and a review possible. The remote is `origin` (`https://github.com/SoSereysokbotra/roblox-game.git`).
+
+#### Commits
+
+- **One logical change per commit.** Never bundle unrelated work: a feature, its docs, and an unrelated cleanup are three commits. If the diff needs the word "also" in the subject, split it.
+- **A commit leaves the tracked tree in a usable state.** Do not commit a half-finished module that another task depends on; park it with a smaller commit that completes one unit.
+- **Subject format:** `type(scope): imperative summary`, 72 characters or fewer, no trailing period. Types: `feat`, `fix`, `docs`, `test`, `refactor`, `perf`, `chore`. Scopes: `shared`, `server`, `client`, `docs`, `repo`.
+  - Good: `feat(server): add the authoritative throw service`
+  - Bad: `first commit`, `update`, `stuff`, `fixed things and docs`
+- **Body explains why, not what.** The diff shows what changed. Name the requirement or task ID it serves (`P1-T3`, `THR-06`, `E-05`) when one applies.
+- **Never commit** secrets or API keys, generated artifacts (`sourcemap.json`, exported place files), compiler output, or files only Studio produced inside a synced folder.
+- **Agent commits** end with the tool's attribution footer. The owner's own commits do not need one.
+- **Never amend or rewrite a commit that has been pushed.** Correct it with a new commit.
+
+#### Branches
+
+- `main` is the only long-lived branch and must always sync into a Studio session without errors.
+- **Feature, fix, and refactor work happens on a short-lived branch** cut from `main`, named `type/slug`, for example `feat/throw-service`, `fix/zone-check`, `docs/d20-toolchain`. Merge it back within the same task.
+- A one-line correction to a single Markdown file may go straight to `main`; anything touching `src/` does not.
+- **Merge with `--ff-only`** when the branch is on top of `main`, so history stays linear; otherwise squash the branch into one commit whose message follows the format above. Delete the branch after merging.
+- **One branch belongs to one agent,** matching the claim in `STATUS.md`. Two agents never commit to the same branch.
+- **Never** force-push, rebase, or rewrite pushed history, delete a branch with unpushed work, or change history to hide a mistake. Ask the owner first.
+- **Pushing, tagging, and releases are the owner's calls.** An implementation task may commit locally; it pushes only when the owner asks.
+- Keep git configuration repository-local; do not change global git settings.
 
 ### 8.5 Proposed pinned toolchain (D-20; **PROPOSAL ONLY — NOT INSTALLED**)
 
